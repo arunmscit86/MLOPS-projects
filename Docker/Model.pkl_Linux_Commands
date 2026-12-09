@@ -1,0 +1,11 @@
+apt install python3-pip -y
+sudo apt update
+sudo apt install python3-venv python3-full -y
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python train.py
+ls -l
+docker build -t ml-api .
+docker run -itd --name mydatacon -p "3000:5000" ml-api
+docker ps
